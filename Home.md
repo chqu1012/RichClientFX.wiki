@@ -6,7 +6,7 @@ This section will describe how to define the controls in javafxlang. You can fin
 
 # TableViewFX
 
-![TableViewFX Example](https://github.com/chqu1012/de.dc.emf.javafx.xtext.lang/blob/master/de.dc.javafx.xcore.resources/images/TableViewFX.PNG)
+![TableViewFX Example](/images/TableViewFX.PNG)
 
 * First you have to create a file with the extension ***.javafxlang**
 * Each dsl file need the packagePath, this is required for the infer path
