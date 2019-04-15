@@ -5,6 +5,9 @@ Welcome to the de.dc.emf.javafx.xtext.lang wiki!
 This section will describe how to define the controls in javafxlang. You can find all the examples in the project _de.dc.javafx.xcore.example_
 
 # TableViewFX
+
+![TableViewFX Example](https://github.com/chqu1012/de.dc.emf.javafx.xtext.lang/blob/master/de.dc.javafx.xcore.resources/images/TableViewFX.PNG)
+
 * First you have to create a file with the extension ***.javafxlang**
 * Each dsl file need the packagePath, this is required for the infer path
 * All the controls get get into the controls{...} section. This can has more than one control, e.g. TableViewFX
