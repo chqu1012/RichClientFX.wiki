@@ -33,3 +33,14 @@ controls{
 	}  
 } 
 ```
+
+# TreeViewFX
+
+![TreeViewFX Example](images/TreeViewFX.png)
+
+* The TreeViewFX requires an unique name
+* usedModel is the domain model to the three
+* This view supports the property view and toolbar for searching
+* generate demo will create an runnable treeview example
+* To display the properties in the property view, the method #initProperties must be overritten, e.g. add new PropertyValue -> properties.add(new PropertyValue("Name", "Default Value"));
+* To update the property view with selected view items, the method #onTreeViewSelectionChanged must overritten with setting the properties -> e.g. properties.get(0).setValue("Hello World");
