@@ -44,3 +44,13 @@ controls{
 * generate demo will create an runnable treeview example
 * To display the properties in the property view, the method #initProperties must be overritten, e.g. add new PropertyValue -> properties.add(new PropertyValue("Name", "Default Value"));
 * To update the property view with selected view items, the method #onTreeViewSelectionChanged must overritten with setting the properties -> e.g. properties.get(0).setValue("Hello World");
+
+# EMF Support
+
+With help from e(fx)clipse a lot of methods can supports the editing of emf xmi files:
+* Undo / Redo
+* Notifications
+* XmiReader / XmiWriter
+* Generic CellFeatures
+  
+[link](pages\emf_support.md)
