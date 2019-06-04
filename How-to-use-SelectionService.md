@@ -60,3 +60,6 @@ public class EmfExampleView extends EmfCommand implements ChangeListener{
 	}
 }
 ```
+Viewparts can be added as ChangeListener to SelectionService via `EmfWorkbenchContext.getInstance(ISelectionService.class).addListener(this);``or optional via the workbench configuration.
+
+![ChangeListener Registration](https://github.com/chqu1012/de.dc.emf.javafx.xtext.lang/blob/master/de.dc.javafx.xcore.resources/images/11-EmfEdit-Viewpart-Registrate.png)
