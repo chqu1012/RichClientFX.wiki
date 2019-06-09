@@ -114,86 +114,26 @@ public class BlogEmfManager implements IEmfManager<Blog> {
 ```
 * Create EMFModelTree
 ```java
-import java.util.Collection;
-
-import org.eclipse.emf.common.command.Command;
-import org.eclipse.emf.edit.command.AddCommand;
-import org.eclipse.emf.edit.command.CommandParameter;
-
-import de.dc.javafx.efxclipse.runtime.EMFModelTreeView;
-import de.dc.javafx.efxclipse.runtime.model.IEmfManager;
-import de.dc.javafx.efxclipse.runtime.util.EmfUtil;
-import de.dc.javafx.xcore.workbench.event.EventContext;
-import de.dc.javafx.xcore.workbench.event.EventTopic;
+import de.dc.javafx.xcore.workbench.emf.IEmfManager;
+import de.dc.javafx.xcore.workbench.ui.control.EmfTreeModelView;
 import de.dc.spring.bootstrap.blog.model.Blog;
 import de.dc.spring.bootstrap.blog.model.ModelPackage;
-import de.dc.spring.bootstrap.blog.model.ui.factory.ExtendedBlogFactory;
-import de.dc.spring.bootstrap.blog.model.ui.manager.BlogEmfManager;
-import javafx.beans.value.ObservableValue;
-import javafx.scene.control.MenuItem;
-import javafx.scene.control.TreeItem;
-import javafx.scene.input.MouseEvent;
+import de.dc.spring.bootstrap.blog.model.ui.manager.BlogModelManager;
 
-public class BlogEmfTreeView extends EMFModelTreeView<Blog> {
+public class BlogEmfTreeView extends EmfTreeModelView<Blog> {
 
 	public BlogEmfTreeView() {
-		addEditingSupport();
-	}
-
-	public BlogEmfTreeView(IEmfManager<Blog> manager) {
-		super(manager);
-
-		addEditingSupport();
-	}
-        
-        // All fields which want to edit in the emf model treeview should be added.
-	private void addEditingSupport() {
+		// Set edit mode for several attributes
 		addEditableFor(ModelPackage.eINSTANCE.getBlog_Title());
 		addEditableFor(ModelPackage.eINSTANCE.getTile_Title());
-	}
-	
-	@Override
-	public void changed(ObservableValue<? extends Object> arg0, Object arg1, Object newValue) {
-		if (newValue instanceof TreeItem<?>) {
-			TreeItem<?> treeItem = (TreeItem<?>) newValue;
-			Object value = treeItem.getValue();
-			newMenu.getItems().clear();
-			Collection<?> collection = editingDomain.getNewChildDescriptors(value, null);
-			for (Object object : collection) {
-				if (object instanceof CommandParameter) {
-					CommandParameter commandParameter = (CommandParameter) object;
-					String name = commandParameter.getValue().getClass().getSimpleName().replace("Impl", "");
-					MenuItem item = new MenuItem(name);
-					item.setOnAction(event -> {
-						int id = EmfUtil.getValueByName(ModelPackage.eINSTANCE, name);
-						Command command = AddCommand.create(editingDomain, value, id,
-								ExtendedBlogFactory.eINSTANCE.create(id));
-						command.execute();
-						eventBroker.post(new EventContext<>(EventTopic.COMMAND_STACK_REFRESH, command));
-						treeItem.setExpanded(true);
-					});
-					newMenu.getItems().add(item);
-				}
-			}
-		}
-	}
-
-	@Override
-	protected void onTreeViewMouseClicked(MouseEvent event) {
-		if (treeView.isEditable()) {
-			treeView.setEditable(false);
-		}
-		if (event.getClickCount() == 2) {
-			TreeItem<Object> selection = treeView.getSelectionModel().getSelectedItem();
-			eventBroker.post(new EventContext(EventTopic.OPEN_EDITOR, selection.getValue()));
-		}
 	}
 
 	@Override
 	protected IEmfManager<Blog> getEmfManager() {
-		return new BlogEmfManager();
+		return new BlogModelManager();
 	}
 }
+
 ```
 * Create a demo application
 ```java
