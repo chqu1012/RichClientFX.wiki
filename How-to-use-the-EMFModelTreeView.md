@@ -6,6 +6,8 @@ org.eclipse.emf.edit
 de.dc.javafx.efxclipse.runtime
 de.dc.javafx.xcore.workbench.event
 de.dc.javafx.xcore.workbench.di
+de.dc.javafx.xcore.workbench.ui
+com.google.inject
 ```
 Further add the emf generated model and model.edit plug-ins
 * Created an ExtendendFactory and ExtendendFactoryImpl for the generated model
@@ -229,6 +231,9 @@ public class BlogEmfTreeViewDemo extends Application{
 
 	@Override
 	public void start(Stage primaryStage) throws Exception {
+                // Dependency Injection initialization, is required for the workbench ui, here for handle selection service and events
+                DIPlatform.add(new WorkbenchModule());
+		DIPlatform.init();
 		primaryStage.setScene(new Scene(new BlogEmfTreeView(), 1200, 800));
 		primaryStage.show();
 	}
