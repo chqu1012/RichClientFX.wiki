@@ -240,3 +240,36 @@ public class BlogEmfTreeViewDemo extends Application{
 
 }
 ```
+# Handle EMFTreeView Selection or Doubleclick
+In the BlogEmfTreeView class, a method was override to handle the double click event. It sends a open editor with the selection input to the EventBus (for more information about EventBus, look for Google Guava).
+
+```java
+@Override
+protected void onTreeViewMouseClicked(MouseEvent event) {
+	if (treeView.isEditable()) {
+		treeView.setEditable(false);
+	}
+	if (event.getClickCount() == 2) {
+		TreeItem<Object> selection = treeView.getSelectionModel().getSelectedItem();
+		eventBroker.post(new EventContext<>(EventTopic.OPEN_EDITOR, selection.getValue()));
+	}
+}
+```
+
+Listen to the selection or doubleclick event, the workbench (e.g. ExampleEmfWorkbench) has subscribe this method. In this method the EventBus is check by topic, it handles only open editor topic. After that the input of the given context is checked by type and opens the right editor. For this example it opens only empty tabs, this should be replaced by editor parts.
+
+```java
+@Subscribe
+public void openFile(EventContext<?> context) {
+	Object input = context.getInput();
+        if (context.getEventTopic() == EventTopic.OPEN_EDITOR) {
+		if (input instanceof File) {
+			File file = (File) input;
+			editorArea.getTabs().add(new Tab(file.getName()));
+		}else if(input instanceof Tile) {
+			Tile tile = (Tile) input;
+			editorArea.getTabs().add(new Tab(tile.getTitle()));
+		}
+	}
+}
+```
