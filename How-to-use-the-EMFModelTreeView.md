@@ -2,12 +2,15 @@
 * Create a new plug-in project
 * Add several dependencies to created project
 ```
-org.eclipse.emf.edit
-de.dc.javafx.efxclipse.runtime
-de.dc.javafx.xcore.workbench.event
-de.dc.javafx.xcore.workbench.di
-de.dc.javafx.xcore.workbench.ui
-com.google.inject
+ de.dc.spring.bootstrap.blog.model,
+ org.eclipse.emf.edit;bundle-version="2.14.0",
+ de.dc.javafx.efxclipse.runtime;bundle-version="3.6.0",
+ de.dc.javafx.xcore.workbench.event;bundle-version="1.0.0",
+ de.dc.javafx.xcore.workbench.di;bundle-version="1.0.0",
+ de.dc.javafx.xcore.workbench.ui;bundle-version="1.0.0",
+ com.google.inject;bundle-version="3.0.0",
+ de.dc.javafx.xcore.workbench.emf;bundle-version="1.0.0",
+ de.dc.spring.bootstrap.blog.model.edit;bundle-version="1.0.0"
 ```
 Further add the emf generated model and model.edit plug-ins
 * Created an ExtendendFactory and ExtendendFactoryImpl for the generated model
@@ -93,49 +96,20 @@ import de.dc.spring.bootstrap.blog.model.Blog;
 import de.dc.spring.bootstrap.blog.model.impl.ModelFactoryImpl;
 
 public class BlogEmfManager implements IEmfManager<Blog> {
-  private Blog root;
-  
-  private EditingDomain editingDomain;
-  
-  private ComposedAdapterFactory adapterFactory;
-  
-  private ChangeRecorder changeRecorder;
-  
-  private CommandStackImpl commandStack;
-  
-  public BlogEmfManager() {
-    adapterFactory = new ComposedAdapterFactory(ComposedAdapterFactory.Descriptor.Registry.INSTANCE);
-    adapterFactory.addAdapterFactory(new ResourceItemProviderAdapterFactory());
-    adapterFactory.addAdapterFactory(new org.eclipse.emf.edit.provider.resource.ResourceItemProviderAdapterFactory());
-    adapterFactory.addAdapterFactory(new ReflectiveItemProviderAdapterFactory());
-    
-    commandStack = new CommandStackImpl();
-    editingDomain = new AdapterFactoryEditingDomain(adapterFactory, commandStack);
-    changeRecorder = new ChangeRecorder();
-  }
-  
-  public Blog getRoot() {
-    if (root==null) {
-      root = ModelFactoryImpl.eINSTANCE.createBlog();
-    }
-    return root;
-  }
-  
-  public EditingDomain getEditingDomain() {
-    return this.editingDomain;
-  }
-  
-  public ComposedAdapterFactory getAdapterFactory() {
-    return this.adapterFactory;
-  }
-  
-  public ChangeRecorder getChangeRecorder() {
-    return this.changeRecorder;
-  }
-  
-  public CommandStackImpl getCommandStack() {
-    return this.commandStack;
-  }
+  	@Override
+	protected AdapterFactory getModelItemProviderAdapterFactory() {
+		return new ModelItemProviderAdapterFactory();
+	}
+
+	@Override
+	protected Blog initModel() {
+		return ModelFactory.eINSTANCE.createBlog();
+	}
+
+	@Override
+	protected Blog createNewModelOnNullCheck() {
+		return initModel();
+	}
 }
 ```
 * Create EMFModelTree
