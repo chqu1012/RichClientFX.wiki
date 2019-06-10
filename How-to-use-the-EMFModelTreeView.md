@@ -95,7 +95,7 @@ import de.dc.javafx.efxclipse.runtime.model.IEmfManager;
 import de.dc.spring.bootstrap.blog.model.Blog;
 import de.dc.spring.bootstrap.blog.model.impl.ModelFactoryImpl;
 
-public class BlogEmfManager implements IEmfManager<Blog> {
+public class BlogEmfManager extends AbstractEmfManager<Blog> {
   	@Override
 	protected AdapterFactory getModelItemProviderAdapterFactory() {
 		return new ModelItemProviderAdapterFactory();
@@ -109,6 +109,15 @@ public class BlogEmfManager implements IEmfManager<Blog> {
 	@Override
 	protected Blog createNewModelOnNullCheck() {
 		return initModel();
+	}
+	@Override
+	public EPackage getModelPackage() {
+		return ModelPackage.eINSTANCE;
+	}
+
+	@Override
+	public ExtendedFactory getExtendedModelFactory() {
+		return ExtendedModelFactory.eINSTANCE;
 	}
 }
 ```
